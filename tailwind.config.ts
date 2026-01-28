@@ -7,6 +7,14 @@ const config: Config = {
     './app/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
+    screens: {
+      'xs': '375px',
+      'sm': '640px',
+      'md': '768px',
+      'lg': '1024px',
+      'xl': '1280px',
+      '2xl': '1536px',
+    },
     extend: {
       colors: {
         'off-white': '#FAFAF9',
@@ -18,6 +26,16 @@ const config: Config = {
       fontFamily: {
         'display': ['Georgia', 'serif'],
         'body': ['system-ui', '-apple-system', 'sans-serif'],
+      },
+      spacing: {
+        'safe-bottom': 'env(safe-area-inset-bottom)',
+        'safe-top': 'env(safe-area-inset-top)',
+      },
+      minHeight: {
+        'touch': '44px',
+      },
+      minWidth: {
+        'touch': '44px',
       },
       animation: {
         'fade-up': 'fadeUp 0.5s ease-out forwards',
