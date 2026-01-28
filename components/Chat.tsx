@@ -1,25 +1,29 @@
-'use client'
+"use client";
 
-import { useCallback } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { useChat } from '@/hooks'
-import { SendIcon } from '@/components/icons'
+import { useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useChat } from "@/hooks";
+import { SendIcon } from "@/components/icons";
 
 function TypingIndicator() {
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex justify-start">
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      className="flex justify-start"
+    >
       <div className="chat-bubble chat-bubble-ai typing-indicator">
-        <span className="typing-dot" style={{ animationDelay: '0ms' }} />
-        <span className="typing-dot" style={{ animationDelay: '150ms' }} />
-        <span className="typing-dot" style={{ animationDelay: '300ms' }} />
+        <span className="typing-dot" style={{ animationDelay: "0ms" }} />
+        <span className="typing-dot" style={{ animationDelay: "150ms" }} />
+        <span className="typing-dot" style={{ animationDelay: "300ms" }} />
       </div>
     </motion.div>
-  )
+  );
 }
 
 interface ProgressDotsProps {
-  current: number
-  total: number
+  current: number;
+  total: number;
 }
 
 function ProgressDots({ current, total }: ProgressDotsProps) {
@@ -29,12 +33,12 @@ function ProgressDots({ current, total }: ProgressDotsProps) {
         <div
           key={step}
           className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full transition-colors ${
-            step <= current ? 'bg-accent' : 'bg-stone-200'
+            step <= current ? "bg-accent" : "bg-stone-200"
           }`}
         />
       ))}
     </div>
-  )
+  );
 }
 
 export default function Chat() {
@@ -52,20 +56,23 @@ export default function Chat() {
     setInput,
     handleSubmit,
     handleKeyDown,
-  } = useChat()
+  } = useChat();
 
   // Previne o scroll automático quando o teclado virtual abre em mobile
-  const handleInputFocus = useCallback((e: React.FocusEvent<HTMLTextAreaElement>) => {
-    // Pequeno delay para aguardar o teclado virtual abrir
-    setTimeout(() => {
-      // Usa scrollIntoView com block: 'nearest' para minimizar movimento
-      e.target.scrollIntoView({ 
-        behavior: 'smooth', 
-        block: 'nearest',
-        inline: 'nearest'
-      })
-    }, 100)
-  }, [])
+  const handleInputFocus = useCallback(
+    (e: React.FocusEvent<HTMLTextAreaElement>) => {
+      // Pequeno delay para aguardar o teclado virtual abrir
+      setTimeout(() => {
+        // Usa scrollIntoView com block: 'nearest' para minimizar movimento
+        e.target.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest",
+          inline: "nearest",
+        });
+      }, 100);
+    },
+    [],
+  );
 
   return (
     <div className="w-full max-w-2xl mx-auto px-0">
@@ -74,7 +81,9 @@ export default function Chat() {
         <div className="px-4 sm:px-6 py-3 sm:py-4 border-b border-stone-100 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <div className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-accent animate-pulse flex-shrink-0" />
-            <span className="text-xs sm:text-sm text-warm-gray truncate">Análise inicial</span>
+            <span className="text-xs sm:text-sm text-warm-gray truncate">
+              Análise inicial
+            </span>
           </div>
           {!isComplete && (
             <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
@@ -87,8 +96,8 @@ export default function Chat() {
         </div>
 
         {/* Mensagens - altura responsiva */}
-        <div 
-          ref={messagesContainerRef} 
+        <div
+          ref={messagesContainerRef}
           className="h-[280px] xs:h-[320px] sm:h-[360px] md:h-[400px] overflow-y-auto p-3 sm:p-4 md:p-6 space-y-3 sm:space-y-4"
         >
           <AnimatePresence mode="popLayout">
@@ -98,14 +107,18 @@ export default function Chat() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3 }}
-                className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                className={`flex ${message.role === "user" ? "justify-end" : "justify-start"}`}
               >
                 <div
                   className={`chat-bubble ${
-                    message.role === 'user' ? 'chat-bubble-user' : 'chat-bubble-ai'
+                    message.role === "user"
+                      ? "chat-bubble-user"
+                      : "chat-bubble-ai"
                   }`}
                 >
-                  <p className="text-sm sm:text-[15px] whitespace-pre-wrap">{message.content}</p>
+                  <p className="text-sm sm:text-[15px] whitespace-pre-wrap">
+                    {message.content}
+                  </p>
                 </div>
               </motion.div>
             ))}
@@ -115,7 +128,7 @@ export default function Chat() {
         </div>
 
         {/* Input - com safe area para dispositivos com notch */}
-        <div className="border-t border-stone-100 p-3 sm:p-4 safe-area-inset-bottom">
+        <div className="border-t border-stone-100 xs:p-4 pb-5 sm:p-4 safe-area-inset-bottom">
           {error && (
             <div className="mb-2 sm:mb-3 px-3 py-2 bg-red-50 border border-red-200 rounded-lg text-xs sm:text-sm text-red-600">
               {error}
@@ -144,7 +157,7 @@ export default function Chat() {
                 autoComplete="off"
                 autoCorrect="on"
                 className="flex-1 px-3 sm:px-4 py-3 bg-stone-50 border border-stone-200 rounded-xl resize-none focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all text-base sm:text-[15px] placeholder:text-stone-400 disabled:opacity-50"
-                style={{ minHeight: '48px', maxHeight: '120px' }}
+                style={{ minHeight: "50px", maxHeight: "120px" }}
               />
               {/* Botão com tap target mínimo de 44x44px */}
               <button
@@ -160,5 +173,5 @@ export default function Chat() {
         </div>
       </div>
     </div>
-  )
+  );
 }
