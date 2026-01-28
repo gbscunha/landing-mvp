@@ -1,5 +1,6 @@
 'use client'
 
+import { useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useChat } from '@/hooks'
 import { SendIcon } from '@/components/icons'
@@ -52,6 +53,19 @@ export default function Chat() {
     handleSubmit,
     handleKeyDown,
   } = useChat()
+
+  // Previne o scroll automático quando o teclado virtual abre em mobile
+  const handleInputFocus = useCallback((e: React.FocusEvent<HTMLTextAreaElement>) => {
+    // Pequeno delay para aguardar o teclado virtual abrir
+    setTimeout(() => {
+      // Usa scrollIntoView com block: 'nearest' para minimizar movimento
+      e.target.scrollIntoView({ 
+        behavior: 'smooth', 
+        block: 'nearest',
+        inline: 'nearest'
+      })
+    }, 100)
+  }, [])
 
   return (
     <div className="w-full max-w-2xl mx-auto px-0">
@@ -122,9 +136,13 @@ export default function Chat() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
+                onFocus={handleInputFocus}
                 placeholder={placeholder}
                 disabled={isLoading}
                 rows={1}
+                enterKeyHint="send"
+                autoComplete="off"
+                autoCorrect="on"
                 className="flex-1 px-3 sm:px-4 py-3 bg-stone-50 border border-stone-200 rounded-xl resize-none focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all text-base sm:text-[15px] placeholder:text-stone-400 disabled:opacity-50"
                 style={{ minHeight: '48px', maxHeight: '120px' }}
               />

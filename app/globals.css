@@ -28,6 +28,12 @@
     touch-action: manipulation;
   }
 
+  /* Previne scroll automático quando teclado virtual abre */
+  textarea:focus,
+  input:focus {
+    scroll-margin-bottom: 20px;
+  }
+
   ::selection {
     @apply bg-accent text-white;
   }
