@@ -1,0 +1,7 @@
+export { HeroSection } from './HeroSection'
+export { HowItWorksSection } from './HowItWorksSection'
+export { BenefitsSection } from './BenefitsSection'
+export { TargetAudienceSection } from './TargetAudienceSection'
+export { TrustProofSection } from './TrustProofSection'
+export { CTASection } from './CTASection'
+export { Footer } from './Footer'
